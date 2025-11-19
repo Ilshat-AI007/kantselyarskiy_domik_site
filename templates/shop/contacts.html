@@ -1,0 +1,187 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-3">Контакты</h1>
+
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }} mb-4" role="alert">
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div class="row g-4 mb-5">
+    <!-- Контактная информация и реквизиты -->
+    <div class="col-md-6">
+        <div class="p-4 rounded-4 bg-white shadow-sm mb-4">
+            <h2 class="h5 fw-bold mb-3">Магазин «Канцелярский домик»</h2>
+
+            <p class="mb-1"><strong>Адрес магазина:</strong></p>
+            <p class="mb-3">
+                г. Уфа, ул. Дмитрия Купцова, д. 2
+            </p>
+
+            <p class="mb-1"><strong>Телефон:</strong></p>
+            <p class="mb-3">
+                <!-- ЗАМЕНИ на реальный номер -->
+                <a href="tel:+79911195834" class="link-dark text-decoration-none">
+                    +7 (991) 119-58-34
+                </a>
+            </p>
+
+            <p class="mb-1"><strong>E-mail:</strong></p>
+            <p class="mb-3">
+                <!-- ЗАМЕНИ на реальный адрес -->
+                <a href="mailto:info@example.ru" class="link-dark text-decoration-none">
+                    kanc_domik@mail.ru
+                </a>
+            </p>
+
+            <p class="mb-1"><strong>Режим работы (пример):</strong></p>
+            <p class="mb-3">
+                Пн–Пт: 09:00–21:00<br>
+                Сб–Вс: 12:00–20:00
+            </p>
+        </div>
+
+        <div class="p-4 rounded-4 bg-white shadow-sm">
+            <h2 class="h6 fw-bold mb-3">Реквизиты ИП</h2>
+            <!-- ВАЖНО: замените реквизиты на реальные данные владельца магазина -->
+            <ul class="list-unstyled small mb-0">
+                <li><strong>Организация:</strong> ИП Магадеева Карима Рахимовна</li>
+                <li><strong>ИНН:</strong> 02762 0302695</li>
+                <li><strong>ОГРНИП:</strong> 325028000178700</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Яндекс карта -->
+    <div class="col-md-6">
+        <div class="p-4 rounded-4 bg-white shadow-sm h-100 d-flex flex-column">
+            <h2 class="h6 fw-bold mb-3">Как нас найти</h2>
+
+
+            <div class="ratio ratio-4x3 flex-grow-1">
+    <iframe
+        src="https://yandex.ru/map-widget/v1/?ll=55.844658%2C54.792659&mode=whatshere&whatshere%5Bpoint%5D=55.844414%2C54.792794&whatshere%5Bzoom%5D=17&z=18.49"
+        frameborder="0"
+        style="border:0;"
+        allowfullscreen
+        loading="lazy">
+                </iframe>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Форма обратной связи -->
+<div class="row">
+    <div class="col-lg-8">
+        <div class="p-4 rounded-4 bg-white shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Форма обратной связи</h2>
+            <p class="small text-muted mb-4">
+                Оставьте сообщение — мы постараемся ответить в ближайший рабочий день.
+            </p>
+
+            <form method="post" novalidate>
+                {% csrf_token %}
+
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label" for="id_name">
+                                {{ form.name.label }} *
+                            </label>
+                            {{ form.name }}
+                            {% if form.name.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.name.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label" for="id_email">
+                                {{ form.email.label }} *
+                            </label>
+                            {{ form.email }}
+                            {% if form.email.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.email.errors.0 }}
+                                </div>
+                            {% endif %}
+                            {% if form.email.help_text %}
+                                <div class="form-text">{{ form.email.help_text }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label" for="id_phone">
+                                {{ form.phone.label }}
+                            </label>
+                            {{ form.phone }}
+                            {% if form.phone.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.phone.errors.0 }}
+                                </div>
+                            {% endif %}
+                            {% if form.phone.help_text %}
+                                <div class="form-text">{{ form.phone.help_text }}</div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="mb-3">
+                            <label class="form-label" for="id_subject">
+                                {{ form.subject.label }}
+                            </label>
+                            {{ form.subject }}
+                            {% if form.subject.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.subject.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="mb-3">
+                            <label class="form-label" for="id_message">
+                                {{ form.message.label }} *
+                            </label>
+                            {{ form.message }}
+                            {% if form.message.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ form.message.errors.0 }}
+                                </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+
+                {% if form.non_field_errors %}
+                    <div class="alert alert-danger">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+
+                <button type="submit" class="btn btn-primary">
+                    Отправить сообщение
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'home' %}" class="btn btn-link mt-4 px-0">
+    ← На главную
+</a>
+{% endblock %}

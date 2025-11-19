@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Страница не найдена — Канцелярский домик{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold mb-3">Ой!</h1>
+    <p class="hero-subtitle mb-4">
+        Такой страницы у нас нет. Возможно, ссылка устарела
+        или была набрана с ошибкой.
+    </p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary">
+        Вернуться на главную
+    </a>
+</div>
+{% endblock %}

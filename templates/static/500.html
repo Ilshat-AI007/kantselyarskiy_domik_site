@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Ошибка на сайте — Канцелярский домик{% endblock %}
+
+{% block content %}
+<div class="text-center py-5">
+    <h1 class="display-5 fw-bold mb-3">Что-то пошло не так</h1>
+    <p class="hero-subtitle mb-4">
+        На сервере произошла ошибка. Мы уже знаем о проблеме и постараемся
+        исправить её как можно скорее.
+    </p>
+
+    <a href="{% url 'home' %}" class="btn btn-primary">
+        На главную
+    </a>
+</div>
+{% endblock %}

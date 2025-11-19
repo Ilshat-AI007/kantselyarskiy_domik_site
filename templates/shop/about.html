@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<h1 class="section-title mb-3">О магазине «Канцелярский домик»</h1>
+
+<div class="row g-4 mb-4">
+    <div class="col-md-7">
+        <p class="hero-subtitle mb-3">
+            «Канцелярский домик» — это уютный магазин канцтоваров в Уфе,
+            который открыли совсем недавно, но с большой любовью к деталям и
+            вниманием к каждому покупателю.
+        </p>
+        <p class="mb-3">
+            У нас можно найти всё необходимое для школы, офиса, дома и творчества:
+            от простых ручек и тетрадей до аккуратных папок, бумаги и товаров для
+            рукоделия.
+        </p>
+
+        <h2 class="h5 fw-bold mt-4 mb-3">Почему к нам возвращаются</h2>
+        <ul class="small mb-3">
+            <li>Тёплая, домашняя атмосфера магазина.</li>
+            <li>Подборка канцтоваров на каждый день и «на особый случай».</li>
+            <li>Внимательное отношение к покупателям.</li>
+            <li>Удобное расположение: г. Уфа, ул. Дмитрия Купцова, д. 2.</li>
+        </ul>
+
+        <p class="small text-muted mb-0">
+            Мы рады, что вы заглянули к нам — и будем рады видеть вас в нашем магазине.
+        </p>
+    </div>
+
+    <div class="col-md-5">
+        <div class="p-4 rounded-4 bg-white shadow-sm h-100 d-flex flex-column justify-content-between">
+            <div>
+                <h2 class="h6 fw-bold mb-3">Кратко о нас</h2>
+                <ul class="list-unstyled small mb-3">
+                    <li><strong>Город:</strong> Уфа</li>
+                    <li><strong>Адрес:</strong> ул. Дмитрия Купцова, д. 2</li>
+                    <li><strong>Формат:</strong> магазин канцтоваров</li>
+                </ul>
+            </div>
+
+            <div>
+                <h3 class="h6 fw-bold mb-2">Для кого мы</h3>
+                <div class="d-flex flex-wrap gap-2 small">
+                    <span class="badge bg-light text-dark border">Школьники и родители</span>
+                    <span class="badge bg-light text-dark border">Студенты</span>
+                    <span class="badge bg-light text-dark border">Офисы</span>
+                    <span class="badge bg-light text-dark border">Люди, любящие порядок</span>
+                    <span class="badge bg-light text-dark border">Творческие люди</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<a href="{% url 'home' %}" class="btn btn-outline-secondary">
+    На главную
+</a>
+{% endblock %}

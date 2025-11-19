@@ -1,0 +1,86 @@
+{% load static %}
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8">
+    <title>{% block title %}Канцелярский домик{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap 5 CSS (через CDN) -->
+    <link
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+        rel="stylesheet"
+    >
+
+    <!-- Наши стили -->
+    <link rel="stylesheet" href="{% static 'shop/styles.css' %}">
+</head>
+<body>
+
+<header class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold notebook-logo" href="{% url 'home' %}">
+    <span class="logo-main">КАНЦЕЛЯРСКИЙ</span><br>
+    <span class="logo-sub">домик</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse"
+                data-bs-target="#mainNavbar" aria-controls="mainNavbar"
+                aria-expanded="false" aria-label="Переключить навигацию">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="mainNavbar">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'home' %}">Главная</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'about' %}">О магазине</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'category_list' %}">Категории</a>
+    </li>
+    <li class="nav-item">
+        <a class="nav-link" href="{% url 'contacts' %}">Контакты</a>
+                </li>
+            </ul>
+            <form class="d-flex ms-lg-3 mt-3 mt-lg-0" role="search"
+                  method="get" action="{% url 'product_search' %}">
+                <input
+                    class="form-control"
+                    type="search"
+                    placeholder="Поиск по товарам"
+                    aria-label="Поиск"
+                    name="q"
+                    value="{{ request.GET.q|default:'' }}">
+                <button class="btn btn-outline-primary ms-2" type="submit">
+                    Найти
+                </button>
+            </form>
+        </div>
+    </div>
+</header>
+
+<main class="py-5 bg-page">
+    <div class="container">
+        {% block content %}{% endblock %}
+    </div>
+</main>
+
+<footer class="py-4 border-top bg-white">
+    <div class="container small text-muted d-flex flex-column flex-md-row justify-content-between">
+        <span>© {% now "Y" %} Магазин «Канцелярский домик»</span>
+        <span>
+            Уфа, ул. Дмитрия Купцова, д. 2 ·
+            <a href="{% url 'privacy' %}" class="text-muted text-decoration-none">
+                Политика конфиденциальности
+            </a>
+        </span>
+    </div>
+</footer>
+
+<!-- Bootstrap 5 JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+
+{% block title %}{{ page_title }}{% endblock %}
+
+{% block content %}
+<div class="row align-items-center mb-5">
+    <div class="col-md-7">
+        <h1 class="hero-title mb-3">Уютный магазин канцтоваров в Уфе</h1>
+        <p class="hero-subtitle mb-4">
+            «Канцелярский домик» — это аккуратный, тёплый магазин,
+            где можно найти всё для школы, офиса и творчества.
+        </p>
+
+        <ul class="list-unstyled text-muted mb-4">
+            <li>• Тетради, ручки и карандаши на каждый день</li>
+            <li>• Офисная бумага, папки и файлы для работы</li>
+            <li>• Товары для творчества и рукоделия</li>
+        </ul>
+
+        <a href="{% url 'category_list' %}" class="btn btn-primary btn-lg">
+            Посмотреть категории
+        </a>
+    </div>
+
+    <div class="col-md-5 mt-4 mt-md-0">
+        <div class="p-4 p-md-5 rounded-4 bg-white shadow-sm">
+            <h2 class="h5 fw-bold mb-3">Мы рядом с вами</h2>
+            <p class="mb-1">г. Уфа, ул. Дмитрия Купцова, д. 2</p>
+            <p class="small text-muted mb-3">
+                Магазин открыт недавно, но уже готов стать
+                вашим любимым местом для покупок канцтоваров.
+            </p>
+
+            <p class="small mb-1">
+                Загляните к нам за приятными покупками и вдохновением!
+            </p>
+        </div>
+    </div>
+</div>
+
+<h2 class="section-title">Популярные категории</h2>
+
+<div class="row g-4">
+    {% if categories %}
+        {% for category in categories %}
+            <div class="col-12 col-sm-6 col-md-4">
+                <a href="{% url 'category_detail' category.pk %}"
+                   class="text-decoration-none text-reset">
+                    <div class="card category-card h-100 p-3">
+                        <div class="card-body">
+                            <h3 class="h5 card-title mb-2">{{ category.name }}</h3>
+                            {% if category.description %}
+                                <p class="card-text small text-muted">
+                                    {{ category.description|truncatewords:20 }}
+                                </p>
+                            {% else %}
+                                <p class="card-text small text-muted">
+                                    Уютная подборка товаров для школы, офиса и творчества.
+                                </p>
+                            {% endif %}
+                        </div>
+                    </div>
+                </a>
+            </div>
+        {% endfor %}
+    {% else %}
+        <p class="text-muted">
+            Категории ещё не добавлены. Зайдите в админ-панель и создайте первые разделы магазина.
+        </p>
+    {% endif %}
+</div>
+{% endblock %}

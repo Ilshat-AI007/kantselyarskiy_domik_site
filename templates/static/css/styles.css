@@ -1,0 +1,129 @@
+/* ===== ФОН В ВИДЕ ТЕТРАДНОГО ЛИСТА ===== */
+
+body {
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    min-height: 100vh;
+
+    /* белый фон */
+    background-color: #ffffff;
+
+    /* сетка: горизонтальные и вертикальные линии как в тетради */
+    background-image:
+        linear-gradient(#b4c8ff 1px, transparent 1px),
+        linear-gradient(90deg, #b4c8ff 1px, transparent 1px);
+
+    /* размер клетки — можно менять на 32/36/40 */
+    background-size: 40px 40px;
+
+    background-attachment: fixed;
+}
+
+/* НЕ перекрываем фон подложкой — пусть сетка хорошо видна */
+.bg-page {
+    background-color: transparent;
+}
+
+
+/* ===== ШАПКА, ЛОГОТИП ===== */
+
+.navbar-brand {
+    letter-spacing: 0.03em;
+}
+
+.notebook-logo {
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    line-height: 1.1;
+}
+
+.notebook-logo .logo-main {
+    font-size: 1.1rem;
+    color: #1d2a6b;
+}
+
+.notebook-logo .logo-sub {
+    font-size: 0.9rem;
+    text-transform: lowercase;
+    letter-spacing: 0.12em;
+    color: #1d2a6b;
+    position: relative;
+    display: inline-block;
+    padding: 0 0.4rem;
+}
+
+.notebook-logo .logo-sub::before,
+.notebook-logo .logo-sub::after {
+    content: "";
+    position: absolute;
+    height: 3px;
+    border-radius: 999px;
+    background: #ef4444;
+    top: 50%;
+    transform: translateY(-50%);
+}
+
+.notebook-logo .logo-sub::before {
+    left: -1.4rem;
+    right: 100%;
+    margin-right: 0.25rem;
+}
+
+.notebook-logo .logo-sub::after {
+    right: -1.4rem;
+    left: 100%;
+    margin-left: 0.25rem;
+}
+
+
+/* ===== КАРТОЧКИ КАТЕГОРИЙ И ТОВАРОВ ===== */
+
+.category-card,
+.product-card {
+    border: 1px solid rgba(148, 163, 184, 0.25);
+    border-radius: 1rem;
+    box-shadow: 0 8px 18px rgba(15, 23, 42, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    background: rgba(255, 255, 255, 0.96);
+}
+
+.category-card:hover,
+.product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px rgba(15, 23, 42, 0.12);
+    border-color: rgba(59, 130, 246, 0.35);
+}
+
+
+/* ===== ЗАГОЛОВКИ И ТЕКСТ ===== */
+
+.hero-title {
+    font-size: clamp(2rem, 3vw, 2.6rem);
+    font-weight: 700;
+}
+
+.hero-subtitle {
+    color: #6b7280;
+}
+
+.section-title {
+    font-weight: 700;
+    margin-bottom: 1rem;
+}
+
+
+/* ===== КАРТИНКИ ТОВАРОВ ===== */
+
+.product-image-wrapper {
+    border-radius: 0.9rem;
+    overflow: hidden;
+    margin-bottom: 0.75rem;
+    background: #f3f4f6;
+}
+
+.product-image-wrapper img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
